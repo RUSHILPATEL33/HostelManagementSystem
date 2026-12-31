@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin</title>
+</head>
+<body>
+
+    <h1>Hello <%= user.name %>, you are a <%= user.role %></h1>
+
+    <h2>Hostel Management</h2>
+
+    <button onclick="showForm()">Register a New Hostel</button>
+
+    <div id="hostelForm" style="display: none;">
+
+        <h3>Register New Hostel</h3>
+
+        <form action="/registerhostel" method="POST">
+
+            <label>Hostel Name:</label>
+            <input type="text" name="hostelname" required>
+            <br><br>
+
+            <label>Hostel Email:</label>
+            <input type="email" name="hostelemail" required>
+            <br><br>
+
+            <label>Number of Rooms:</label>
+            <input type="number" name="roomcount" min="1" required>
+            <br><br>
+
+            <label>Hostel Password:</label>
+            <input type="password" name="hostelpass" required>
+            <br><br>
+
+            <button type="submit">Register Hostel</button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        function showForm() {
+            document.getElementById("hostelForm").style.display = "block";
+        }
+
+    </script>
+
+</body>
+</html>
